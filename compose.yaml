@@ -1,0 +1,13 @@
+services:
+  react:
+    build: .
+    working_dir: /app
+    volumes:
+      - ./${PROJECT_PATH:-Mini/01_birthday_buddy}:/app
+      - project_node_modules:/app/node_modules
+    ports:
+      - "5173:5173"
+    command: npm run dev -- --host 0.0.0.0
+
+volumes:
+  project_node_modules:
