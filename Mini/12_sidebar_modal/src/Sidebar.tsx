@@ -1,14 +1,16 @@
+import { useGlobalContext } from "./context";
 import { social } from "./data";
 import { links } from "./data";
 import logo from "./logo.svg";
 import { FaTimes } from "react-icons/fa";
 
 const Sidebar = () => {
+  const { showSidebar, setShowSidebar } = useGlobalContext();
   return (
-    <aside className="sidebar">
+    <aside className={showSidebar ? "sidebar show-sidebar" : "sidebar"}>
       <div className="sidebar-header">
         <img src={logo} alt="logo" className="logo" />
-        <button className="close-btn">
+        <button className="close-btn" onClick={() => setShowSidebar(false)}>
           <FaTimes />
         </button>
       </div>
