@@ -1,20 +1,29 @@
-# 1. Start with Node.js and npm
-FROM node:26-bookworm
+# Use Node.js to build the React app
+FROM node:26-bookworm AS build
 
-# 2. Set the working directory inside the container
+# Set the working directory for the build
 WORKDIR /app
 
-# 3. Copy package files first, so dependency installation can be cached
+# Copy package manifests first to make dependency installation cacheable
 COPY package*.json ./
 
-# 4. Install exactly the dependencies recorded in package-lock.json
+# Install the app's locked dependencies
 RUN npm ci
 
-# 5. Copy the application files into the container
+# Copy the app source into the build stage
 COPY . .
 
-# 6. Document the port used by Vite
-EXPOSE 5173
+# Build the production files into /app/dist
+RUN npm run build
 
-# 7. Start Vite and allow connections from outside the container
-CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
+# Use Nginx to serve the production files
+FROM nginx:alpine
+
+# Copy only the built files from the build stage into Nginx's web directory
+COPY --from=build /app/dist /usr/share/nginx/html
+
+# Document the port Nginx listens on
+EXPOSE 80
+
+# Keep Nginx running as the container's main process
+CMD ["nginx", "-g", "daemon off;"]
