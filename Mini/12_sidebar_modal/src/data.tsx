@@ -46,27 +46,32 @@ export const links = [
 export const social = [
   {
     id: 1,
-    url: "https://www.twitter.com",
+    label: "Facebook",
+    url: "https://www.facebook.com",
     icon: <FaFacebook />,
   },
   {
     id: 2,
+    label: "Twitter",
     url: "https://www.twitter.com",
     icon: <FaTwitter />,
   },
   {
     id: 3,
-    url: "https://www.twitter.com",
+    label: "LinkedIn",
+    url: "https://www.linkedin.com",
     icon: <FaLinkedin />,
   },
   {
     id: 4,
-    url: "https://www.twitter.com",
+    label: "Behance",
+    url: "https://www.behance.net",
     icon: <FaBehance />,
   },
   {
     id: 5,
-    url: "https://www.twitter.com",
+    label: "Sketch",
+    url: "https://www.sketch.com",
     icon: <FaSketch />,
   },
 ];

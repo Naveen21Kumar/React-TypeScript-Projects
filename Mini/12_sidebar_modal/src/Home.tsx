@@ -4,7 +4,11 @@ const Home = () => {
   const { setShowModal, setShowSidebar } = useGlobalContext();
   return (
     <main>
-      <button className="sidebar-toggle" onClick={() => setShowSidebar(true)}>
+      <button
+        className="sidebar-toggle"
+        onClick={() => setShowSidebar(true)}
+        aria-label="Open sidebar"
+      >
         <FaBars />
       </button>
       <button className="btn" onClick={() => setShowModal(true)}>

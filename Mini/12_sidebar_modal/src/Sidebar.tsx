@@ -10,7 +10,11 @@ const Sidebar = () => {
     <aside className={showSidebar ? "sidebar show-sidebar" : "sidebar"}>
       <div className="sidebar-header">
         <img src={logo} alt="logo" className="logo" />
-        <button className="close-btn" onClick={() => setShowSidebar(false)}>
+        <button
+          className="close-btn"
+          onClick={() => setShowSidebar(false)}
+          aria-label="close sidebar"
+        >
           <FaTimes />
         </button>
       </div>
@@ -29,10 +33,15 @@ const Sidebar = () => {
       </ul>
       <ul className="social-links">
         {social.map((link) => {
-          const { id, url, icon } = link;
+          const { id, url, icon, label } = link;
           return (
             <li key={id}>
-              <a href={url} target="_blank">
+              <a
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+              >
                 {icon}
               </a>
             </li>

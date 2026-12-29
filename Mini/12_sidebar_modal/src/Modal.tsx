@@ -7,7 +7,11 @@ const Modal = () => {
     <div className={showModal ? "modal-overlay show-modal" : "modal-overlay"}>
       <div className="modal-container">
         <h3>Modal Content</h3>
-        <button className="modal-close-btn" onClick={() => setShowModal(false)}>
+        <button
+          className="modal-close-btn"
+          onClick={() => setShowModal(false)}
+          aria-label="close modal"
+        >
           <FaTimes />
         </button>
       </div>
